@@ -3,29 +3,29 @@
   "version": null,
   "self_reported_holdout_recall": null,
   "join": {
-    "unmatched_before": null,
-    "unmatched_zones": [],
-    "fix": ""
+    "unmatched_before": 0.107,
+    "unmatched_zones": ["Heliopolis", "Mohandessin"],
+    "fix": "Mapped legacy_name -> zone_name using zones.csv for pickup_zone."
   },
   "shift": {
-    "field": "est_fare or distance_km",
-    "day_estimate": "YYYY-MM-DD"
+    "field": "est_fare",
+    "day_estimate": "2026-08-26"
   },
   "leakage": {
-    "columns_removed": [],
-    "single_feature_auc": {}
+    "columns_removed": ["actual_trip_time_min", "cancel_reason", "driver_arrival_min", "trip_rating"],
+    "single_feature_auc": {"actual_trip_time_min": 1.0, "cancel_reason": 1.0, "driver_arrival_min": 1.0, "trip_rating": 0.851}
   },
   "mnar": {
-    "weather_missing_share": null,
-    "weather_missing_fail_diff": null,
-    "rating_missing_share": null,
-    "rating_missing_fail_diff": null,
-    "interpretation": "informative or random"
+    "weather_missing_share":  0.054,
+    "weather_missing_fail_diff": 0.034,
+    "rating_missing_share": 0.115,
+    "rating_missing_fail_diff": 0.055,
+    "interpretation": "informative"
   },
   "confounding": {
-    "global_slope": null,
-    "within_slope": null,
-    "confounder": ""
+    "global_slope": -0.222,
+    "within_slope": 0.492,
+    "confounder": "pickup_zone"
   },
   "validation": {
     "logistic": {
